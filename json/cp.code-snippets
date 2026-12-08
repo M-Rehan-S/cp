@@ -1352,5 +1352,30 @@
       "}"
     ],
     "description": "zfunction"
+  },
+  "Bell Numbers": {
+    "prefix": "bellnumbers",
+    "body": [
+      "// Precomputes Bell numbers B[0..n] modulo `mod` in O(n^2) time and O(n) space.",
+      "// Works for any modulus (prime or composite).",
+      "vector<long long> precompute_bell(int n, long long mod) {",
+      "    vector<long long> bell(n + 1);",
+      "    vector<long long> row(n + 1);",
+      "    bell[0] = row[0] = 1 % mod;",
+      "",
+      "    for (int i = 1; i <= n; ++i) {",
+      "        long long prev = row[0];",
+      "        row[0] = row[i - 1];",
+      "        bell[i] = row[0];",
+      "        for (int j = 1; j <= i; ++j) {",
+      "            long long temp = row[j];",
+      "            row[j] = (row[j - 1] + prev) % mod;",
+      "            prev = temp;",
+      "        }",
+      "    }",
+      "    return bell;",
+      "}"
+    ],
+    "description": "Bell Numbers"
   }
 }
